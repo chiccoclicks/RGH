@@ -112,3 +112,17 @@ document.getElementById('departmentSearch').addEventListener('keyup', function (
     
 })(jQuery);
 
+document.addEventListener("DOMContentLoaded", function () {
+    const footerContainer = document.getElementById("universal-footer");
+    if (footerContainer) {
+        fetch("footer.html")
+            .then(response => {
+                if (!response.ok) throw new Error("Footer not found");
+                return response.text();
+            })
+            .then(data => {
+                footerContainer.innerHTML = data;
+            })
+            .catch(error => console.error("Error loading footer:", error));
+    }
+});
