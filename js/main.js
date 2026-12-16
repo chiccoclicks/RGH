@@ -113,6 +113,21 @@ document.getElementById('departmentSearch').addEventListener('keyup', function (
 })(jQuery);
 
 document.addEventListener("DOMContentLoaded", function () {
+    // Load Universal Topbar
+    const topbarContainer = document.getElementById("universal-topbar");
+    if (topbarContainer) {
+        fetch("topbar.html")
+            .then(response => {
+                if (!response.ok) throw new Error("Topbar not found");
+                return response.text();
+            })
+            .then(data => {
+                topbarContainer.innerHTML = data;
+            })
+            .catch(error => console.error("Error loading topbar:", error));
+    }
+
+    // Load Universal Footer
     const footerContainer = document.getElementById("universal-footer");
     if (footerContainer) {
         fetch("footer.html")
